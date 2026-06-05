@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymPal - BMI Calculator</title>
+    <link rel="stylesheet" href="BMI.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav>
+ <div class="logo"> Gym<span class="pal">Pal</span></div>
+            <ul class="nav-links">
+                <li><a href="home.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="exercise.html">EXERCISES</a></li>
+                <li><a href="calorie.html">CALORIE TRACKER</a></li>
+                <li><a href="trainer.html">TRAINERS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li><a href="index.html">LOGOUT</a></li>
+            </ul>
+        </nav>
+
+
+        <!-- BMI Calculator -->
+        <div class="bmi-calculator">
+            <h2>BMI CALCULATOR</h2>
+            <div class="calculator-container">
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="height">Height (cm)</label>
+     x                   <input type="number" id="height" placeholder="Enter your height">
+                    </div>
+                    <div class="input-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" placeholder="Enter your weight">
+                    </div>
+                    <button id="calculate-btn">CALCULATE BMI</button>
+                </div>
+                
+                <div class="result-section">
+                    <div class="bmi-result">
+                        <h3>Your BMI</h3>
+                        <div id="bmi-value">--</div>
+                        <p id="bmi-category">Enter your details</p>
+                    </div>
+                    
+                    <div class="diet-suggestion">
+                        <h3>Diet Suggestion</h3>
+                        <div id="diet-info">
+                            <p>Your personalized diet plan will appear here after calculation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="Bmi.js"></script>
+</body>
+</html>

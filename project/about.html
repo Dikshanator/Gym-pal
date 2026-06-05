@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gym About Section</title>
+  <link rel="stylesheet" href="about.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Gym<span class="pal">Pal</span></div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="home.html">HOME</a></li>
+        <li><a href="about.html" class="active">ABOUT</a></li>
+        <li><a href="exercise.html">EXERCISES</a></li>
+         <li><a href="BMI.html">BMI CALULATOR</a></li>
+        <li><a href="calorie_tracker.php">CALORIE TRACKER</a></li>
+        <li><a href="trainer.html">TRAINERS</a></li>
+        <li><a href="#">CONTACT</a></li>
+      </ul>
+    </nav>
+    <a href="login.html"><button class="login">LOG IN</button></a>
+  </header>
+
+  <!-- About Section -->
+  <section class="about-gym">
+    <div class="about-image"></div>
+
+    <div class="about-content">
+      <h2>Who <span>We Are</span></h2>
+      <p>
+        At <strong>Gympal</strong>, we don’t just train bodies — we transform lives.
+        With top-tier facilities, experienced trainers, and a focus on both physical and mental
+        strength, we empower every member to push beyond their limits.
+      </p>
+      <div class="highlights">
+        <div class="box">
+          <h3>5+</h3>
+          <p>Years Experience</p>
+        </div>
+        <div class="box">
+          <h3>2K+</h3>
+          <p>Happy Members</p>
+        </div>
+        <div class="box">
+          <h3>10+</h3>
+          <p>Expert Trainers</p>
+        </div>
+      </div>
+      <a href="exercise.html" class="about-btn">Explore Programs</a>
+    </div>
+  </section>
+
+  <script>
+    // Optional: Highlight current nav link
+    const current = document.location.href;
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      if (link.href === current) {
+        link.classList.add('active');
+      }
+    });
+  </script>
+
+</body>
+</html>

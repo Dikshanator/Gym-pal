@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GymPal - Trainers</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0d0d0d;
+      color: #fff;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #000;
+      padding: 20px 10%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+  font-size: 1.8rem;
+  color: white;
+  font-weight: bold;
+}
+
+.logo .pal {
+  color:#ffc107;
+}
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffc107;
+    }
+
+    .login {
+      background-color: #ffc107;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15px;
+      font-family: sans-serif;
+      height: 50px;
+      width: 70px;
+      transition: all 0.3s ease;
+    }
+
+    .login:hover {
+      background-color: #ff004f;
+      color: white;
+      transform: scale(1.05);
+      box-shadow: 0 0 10px #ff004f;
+    }
+
+    /* Trainer Section */
+    .trainers {
+      padding: 80px 10%;
+      background-color: #111;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 40px;
+      margin-bottom: 50px;
+    }
+
+    .highlight {
+      color: #ffc107;
+    }
+
+    .trainer-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .trainer-card {
+      background-color: #1a1a1a;
+      border-radius: 10px;
+      padding: 30px 20px;
+      width: 250px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 0 10px rgba(255, 193, 7, 0.1);
+    }
+
+    .trainer-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .trainer-card h3 {
+      font-size: 20px;
+      color: #ffc107;
+      margin-bottom: 10px;
+    }
+
+    .trainer-card p {
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .trainer-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 20px rgba(255, 193, 7, 0.3);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 15px;
+      }
+
+      .nav-links a {
+        padding: 10px 0;
+        width: 100%;
+        border-bottom: 1px solid #222;
+      }
+
+      .login {
+        align-self: flex-end;
+        margin-top: 15px;
+        width: 100%;
+        text-align: center;
+      }
+
+      .trainer-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Gym<span class="pal">Pal</span></div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="home.html">HOME</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="exercise.html">EXERCISES</a></li>
+         <li><a href="BMI.html">BMI CALULATOR</a></li>
+        <li><a href="calorie.html">CALORIE TRACKER</a></li>
+        <li><a href="trainer.html" class="active">TRAINERS</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+      </ul>
+    </nav>
+    <a href="login.html"><button class="login">LOGIN</button></a>
+  </header>
+
+  <!-- Trainer Section -->
+  <section class="trainers">
+    <h2 class="section-title">Meet Our <span class="highlight">Expert Trainers</span></h2>
+    <div class="trainer-cards">
+      <div class="trainer-card">
+        <img src="vishwo.jpg" alt="Trainer 1">
+        <h3>Vishwa Adhikari</h3>
+        <p>Strength Coach</p>
+      </div>
+      <div class="trainer-card">
+        <img src="kabita.jpg" alt="Trainer 2">
+        <h3>Kabita Nepali</h3>
+        <p>Yoga Instructor</p>
+      </div>
+      <div class="trainer-card">
+        <img src="bishwo.jpg" alt="Trainer 3">
+        <h3>Bishwo Ghising</h3>
+        <p>Cardio Specialist</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

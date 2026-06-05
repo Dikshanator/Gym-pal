@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GymPal • Exercises</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#ffc107; /* GymPal Yellow */
+      --bg:#0f0f11;    /* Page background */
+      --card:#1a1b1f;  /* Card background */
+      --text:#e9eaee;  /* Primary text */
+      --muted:#a7abb7; /* Muted text */
+      --accent:#23d997;/* Success accent */
+      --danger:#ff5252;/* Danger accent */
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+      --maxw:1200px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;background:var(--bg);color:var(--text);}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit}
+
+    /* ======= NAVBAR ======= */
+    .navbar{position:sticky;top:0;z-index:1000;background:#000;border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav-wrap{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;}
+    .brand{font-weight:800;letter-spacing:.5px;font-size:1.2rem;display:flex;align-items:center;gap:10px}
+    .brand .logo-dot{width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(255,193,7,.18)}
+    .brand .gp{color:#fff}
+    .brand .pal{color:var(--brand)}
+
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{padding:8px 12px;border-radius:999px;color:#cfd3df}
+    .nav-links a.active, .nav-links a:hover{background:rgba(255,255,255,.07);color:#fff}
+
+    .cta{background:var(--brand);color:#000;padding:9px 14px;border-radius:999px;font-weight:700;border:none;cursor:pointer}
+    .cta:hover{filter:brightness(.95)}
+
+    /* Mobile toggle */
+    .burger{display:none;cursor:pointer;width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.12);align-items:center;justify-content:center}
+    .burger span,.burger span::before,.burger span::after{display:block;background:#fff;height:2px;width:18px;position:relative;border-radius:2px;transition:.3s}
+    .burger span::before,.burger span::after{content:"";position:absolute;left:0}
+    .burger span::before{top:-6px}
+    .burger span::after{top:6px}
+
+    @media (max-width: 860px){
+      .nav-links{position:fixed;inset:64px 0 auto 0;background:#0a0a0b;display:grid;gap:6px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08);transform:translateY(-120%);transition:.35s}
+      .nav-links.show{transform:translateY(0)}
+      .burger{display:flex}
+      .cta{display:none}
+    }
+
+    /* ======= HEADER / TITLE ======= */
+    .container{max-width:var(--maxw);margin:0 auto;padding:28px 18px}
+    .page-head{display:flex;flex-wrap:wrap;align-items:end;gap:16px;justify-content:space-between;margin:18px 0 8px}
+    .page-title{font-size:clamp(1.2rem, 2.4vw + .6rem, 2rem);font-weight:800;letter-spacing:.3px}
+    .subtitle{color:var(--muted);font-size:.95rem}
+
+    /* ======= TOOLS (search + chips) ======= */
+    .tools{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+    .search{flex:1 1 280px;display:flex;background:#0e0f12;border:1px solid rgba(255,255,255,.08);border-radius:999px;overflow:hidden}
+    .search input{flex:1;padding:12px 16px;background:transparent;border:none;outline:none;color:#fff}
+    .search button{background:transparent;border:none;color:#fff;padding:0 14px;cursor:pointer}
+
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{border:1px solid rgba(255,255,255,.12);padding:8px 12px;border-radius:999px;color:#d8dbe6;cursor:pointer}
+    .chip.active,.chip:hover{background:rgba(255,255,255,.08);color:#fff;border-color:transparent}
+
+    /* ======= GRID ======= */
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+    .card{grid-column:span 4;background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .25s ease, box-shadow .25s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+    .thumb{position:relative;height:200px;overflow:hidden}
+    .thumb img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
+    .badge{position:absolute;left:12px;top:12px;background:#000a;color:#fff;padding:6px 10px;border-radius:999px;font-size:.78rem;border:1px solid rgba(255,255,255,.12)}
+    .lvl{position:absolute;right:12px;top:12px;background:var(--brand);color:#000;padding:6px 10px;border-radius:999px;font-size:.78rem;font-weight:800}
+
+    .body{padding:16px}
+    .title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .title h3{margin:0;font-size:1.05rem}
+    .muscles{color:var(--muted);font-size:.9rem;margin:6px 0 12px}
+
+    .actions{display:flex;align-items:center;justify-content:space-between}
+    .btn{border:none;border-radius:12px;padding:10px 12px;font-weight:700;cursor:pointer}
+    .btn.primary{background:var(--brand);color:#000}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.14);color:#e7e9f2}
+    .btn.ghost:hover{background:rgba(255,255,255,.08)}
+
+    @media (max-width: 1024px){
+      .card{grid-column:span 6}
+    }
+    @media (max-width: 640px){
+      .card{grid-column:span 12}
+    }
+
+    /* ======= MODAL ======= */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:20px;z-index:2000}
+    .modal.show{display:flex}
+    .modal-card{width:min(920px, 96vw);background:#0f1115;border:1px solid rgba(255,255,255,.1);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+    .modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .modal-title{display:flex;align-items:center;gap:10px;font-size:1.05rem}
+    .modal-title .dot{width:10px;height:10px;background:var(--brand);border-radius:50%}
+    .close{xfont-size:24px}
+    .xbtn{background:transparent;border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:12px;padding:8px 12px;cursor:pointer}
+
+    .modal-body{display:grid;grid-template-columns:1.2fr .8fr}
+    .modal-media{background:#0b0c0f}
+    .modal-media img, .modal-media video{width:100%;height:100%;object-fit:cover}
+    .modal-content{padding:18px 16px 20px}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+    .pill{border:1px solid rgba(255,255,255,.14);padding:6px 10px;border-radius:999px;color:#e7e9f2;font-size:.85rem}
+    .steps{margin-top:10px}
+    .steps h4{margin:12px 0 8px}
+    .steps ol{margin:0;padding-left:18px;line-height:1.7;color:#cfd3df}
+
+    .progress{display:flex;align-items:center;gap:10px;margin-top:16px}
+    .counter{display:flex;align-items:center;border:1px solid rgba(255,255,255,.14);border-radius:10px}
+    .counter button{background:transparent;border:none;color:#fff;padding:8px 12px;cursor:pointer}
+    .counter span{min-width:36px;text-align:center}
+    .done{background:var(--accent);color:#000;border:none;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
+
+    @media (max-width: 860px){
+      .modal-body{grid-template-columns:1fr}
+      .modal-media{max-height:300px}
+    }
+
+    /* ======= FOOTER ======= */
+    footer{border-top:1px solid rgba(255,255,255,.08);padding:24px 18px;color:var(--muted);text-align:center;margin-top:40px}
+
+  </style>
+</head>
+<body>
+  <!-- ======= NAVBAR ======= -->
+  <nav class="navbar">
+    <div class="nav-wrap">
+      <a href="#" class="brand" aria-label="GymPal Home">
+    <div class="logo">Gym<span class="pal">Pal</span></div>
+      </a>
+      <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+
+        <a href="#top" class="active">Exercises</a>
+        <a href="trainer.html">Trainers</a>
+        <a href="calorie.html">Nutrition</a>
+        <a href="BMI.html">BMI</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button class="cta">Start Workout</button>
+      <button class="burger" id="burger" aria-label="Menu"><span></span></button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="page-head">
+      <div>
+        <div class="page-title">💪 Explore Exercises</div>
+        <div class="subtitle">Search, filter by muscle, and view step-by-step guides with one click.</div>
+      </div>
+    </header>
+
+    <!-- ======= TOOLS ======= -->
+    <div class="tools">
+      <div class="search">
+        <input id="search" type="text" placeholder="Search exercises (e.g., squat, chest)" />
+        <button id="clearSearch" title="Clear">✕</button>
+      </div>
+      <div class="chips" id="chips">
+        <span class="chip active" data-filter="all">All</span>
+        <span class="chip" data-filter="Chest">Chest</span>
+        <span class="chip" data-filter="Back">Back</span>
+        <span class="chip" data-filter="Legs">Legs</span>
+        <span class="chip" data-filter="Shoulders">Shoulders</span>
+        <span class="chip" data-filter="Arms">Arms</span>
+        <span class="chip" data-filter="Core">Core</span>
+      </div>
+    </div>
+
+    <!-- ======= GRID ======= -->
+    <section class="grid" id="exerciseGrid">
+    <!-- ================= CHEST (adds 3 more) ================= -->
+<article class="card" data-category="Chest" data-level="Intermediate" data-name="Incline Dumbbell Press" data-muscles="Upper Chest, Triceps, Front Delts" data-steps='["Set bench to 30–45° incline.","Press dumbbells up over chest.","Lower to chest line under control; repeat."]' data-equipment="Dumbbells">
+  <div class="thumb">
+    <img src="Dumbbell-Incline-Bench-Press-scaled.jpg" alt="Incline Dumbbell Press" loading="lazy">
+    <span class="badge">Chest</span><span class="lvl">Intermediate</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Incline Dumbbell Press</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Upper Chest, Triceps, Front Delts</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="4" data-default-reps="8-12">Start</button></div>
+  </div>
+</article>
+
+<article class="card" data-category="Chest" data-level="Beginner" data-name="Decline Push-Up" data-muscles="Upper Chest, Shoulders, Triceps" data-steps='["Feet on bench; hands on floor.","Keep body straight; lower chest.","Press up while keeping core tight."]' data-equipment="Bodyweight + Bench">
+  <div class="thumb">
+    <img src="declinepushup.jpg" alt="Decline Push-Up" loading="lazy">
+    <span class="badge">Chest</span><span class="lvl">Beginner</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Decline Push-Up</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Upper Chest, Shoulders, Triceps</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="3" data-default-reps="AMRAP">Start</button></div>
+  </div>
+</article>
+
+<article class="card" data-category="Chest" data-level="Beginner" data-name="Dumbbell Floor Press" data-muscles="Chest, Triceps" data-steps='["Lie on floor with dumbbells at chest.","Press up; elbows stop at floor on the way down.","Keep wrists stacked over elbows."]' data-equipment="Dumbbells">
+  <div class="thumb">
+    <img src="dumbellfloor.jpg" alt="Dumbbell Floor Press" loading="lazy">
+    <span class="badge">Chest</span><span class="lvl">Beginner</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Dumbbell Floor Press</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Chest, Triceps</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="3" data-default-reps="10-12">Start</button></div>
+  </div>
+</article>
+
+<!-- ================= BACK (adds 3 more) ================= -->
+<article class="card" data-category="Back" data-level="Intermediate" data-name="Seated Cable Row" data-muscles="Lats, Rhomboids, Mid-Back" data-steps='["Sit tall; neutral spine.","Pull handle to lower ribs; squeeze shoulder blades.","Control the return without rounding."]' data-equipment="Cable Machine">
+  <div class="thumb">
+    <img src="cable-straight-back-seated-row.webp" alt="Seated Cable Row" loading="lazy">
+    <span class="badge">Back</span><span class="lvl">Intermediate</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Seated Cable Row</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Lats, Rhomboids, Mid-Back</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="4" data-default-reps="8-12">Start</button></div>
+  </div>
+</article>
+
+<article class="card" data-category="Back" data-level="Beginner" data-name="Single-Arm Dumbbell Row" data-muscles="Lats, Mid-Back, Rear Delts" data-steps='["Support hand/knee on bench.","Row dumbbell toward hip; keep back flat.","Lower slowly; avoid torso rotation."]' data-equipment="Dumbbell + Bench">
+  <div class="thumb">
+    <img src="dumbbell-single-arm-bent-over-row.jpg" alt="Single-Arm Dumbbell Row" loading="lazy">
+    <span class="badge">Back</span><span class="lvl">Beginner</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Single-Arm Dumbbell Row</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Lats, Mid-Back, Rear Delts</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="3" data-default-reps="10-12/side">Start</button></div>
+  </div>
+</article>
+
+<article class="card" data-category="Back" data-level="Beginner" data-name="Face Pull" data-muscles="Rear Delts, Upper Back, Rotator Cuff" data-steps='["Set rope at upper-chest height.","Pull toward face with elbows high.","Squeeze rear delts; control back."]' data-equipment="Cable Machine + Rope">
+  <div class="thumb">
+    <img src="Muscles-Face-Pull.001.jpeg" alt="Face Pull" loading="lazy">
+    <span class="badge">Back</span><span class="lvl">Beginner</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Face Pull</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Rear Delts, Upper Back, Rotator Cuff</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="3" data-default-reps="12-15">Start</button></div>
+  </div>
+</article>
+
+<!-- ================= LEGS (adds 3 more) ================= -->
+<article class="card" data-category="Legs" data-level="Intermediate" data-name="Leg Press" data-muscles="Quads, Glutes, Hamstrings" data-steps='["Set feet shoulder-width on platform.","Lower sled to ~90° knee bend.","Drive through mid-foot to lockout without hyperextending."]' data-equipment="Leg Press">
+  <div class="thumb">
+    <img src="legpress.jpeg" alt="Leg Press" loading="lazy">
+    <span class="badge">Legs</span><span class="lvl">Intermediate</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Leg Press</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Quads, Glutes, Hamstrings</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="4" data-default-reps="10-15">Start</button></div>
+  </div>
+</article>
+
+<article class="card" data-category="Legs" data-level="Intermediate" data-name="Bulgarian Split Squat" data-muscles="Quads, Glutes" data-steps='["Back foot on bench; long stride.","Drop rear knee toward floor.","Drive through front heel to stand."]' data-equipment="Bench + Dumbbells (optional)">
+  <div class="thumb">
+    <img src="bulgarian.jpg" alt="Bulgarian Split Squat" loading="lazy">
+    <span class="badge">Legs</span><span class="lvl">Intermediate</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Bulgarian Split Squat</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Quads, Glutes</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="3" data-default-reps="8-12/leg">Start</button></div>
+  </div>
+</article>
+
+<article class="card" data-category="Legs" data-level="Beginner" data-name="Standing Calf Raise" data-muscles="Gastrocnemius, Soleus" data-steps='["Stand tall; feet hip-width.","Rise onto toes; pause and squeeze.","Lower slowly for full stretch."]' data-equipment="Bodyweight / Machine">
+  <div class="thumb">
+    <img src="dumbbell-standing-calf-raise-.jpg" alt="Standing Calf Raise" loading="lazy">
+    <span class="badge">Legs</span><span class="lvl">Beginner</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Standing Calf Raise</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Gastrocnemius, Soleus</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="4" data-default-reps="12-20">Start</button></div>
+  </div>
+</article>
+
+<!-- ================= SHOULDERS (adds 3 more) ================= -->
+<article class="card" data-category="Shoulders" data-level="Beginner" data-name="Front Raise" data-muscles="Front Delts" data-steps='["Hold dumbbells in front of thighs.","Raise to shoulder height with straight arms.","Lower slowly; avoid swinging."]' data-equipment="Dumbbells">
+  <div class="thumb">
+    <img src="frontraise.jpeg" alt="Front Raise" loading="lazy">
+    <span class="badge">Shoulders</span><span class="lvl">Beginner</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Front Raise</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Front Delts</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="3" data-default-reps="12-15">Start</button></div>
+  </div>
+</article>
+
+<article class="card" data-category="Shoulders" data-level="Intermediate" data-name="Rear Delt Fly" data-muscles="Rear Delts, Upper Back" data-steps='["Hinge at hips; neutral spine.","Raise dumbbells out to sides; squeeze shoulder blades.","Lower with control."]' data-equipment="Dumbbells / Cables">
+  <div class="thumb">
+    <img src="reardelt.jpeg" alt="Rear Delt Fly" loading="lazy">
+    <span class="badge">Shoulders</span><span class="lvl">Intermediate</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Rear Delt Fly</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Rear Delts, Upper Back</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="3" data-default-reps="12-15">Start</button></div>
+  </div>
+</article>
+
+<article class="card" data-category="Shoulders" data-level="Advanced" data-name="Push Press" data-muscles="Delts, Triceps, Upper Chest" data-steps='["Dip knees slightly to load legs.","Drive weight overhead using leg drive.","Lock out; control down to shoulders."]' data-equipment="Barbell / Dumbbells">
+  <div class="thumb">
+    <img src="pushpress.jpeg" alt="Push Press" loading="lazy">
+    <span class="badge">Shoulders</span><span class="lvl">Advanced</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Push Press</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Delts, Triceps, Upper Chest</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="5" data-default-reps="3-6">Start</button></div>
+  </div>
+</article>
+
+<!-- ================= ARMS (adds 3 more) ================= -->
+<article class="card" data-category="Arms" data-level="Intermediate" data-name="Skull Crushers" data-muscles="Triceps" data-steps='["Lie on bench; bar or dumbbells over chest.","Hinge at elbows to lower toward forehead.","Extend to lockout without flaring elbows."]' data-equipment="EZ Bar / Dumbbells">
+  <div class="thumb">
+    <img src="skull.jpeg" alt="Skull Crushers" loading="lazy">
+    <span class="badge">Arms</span><span class="lvl">Intermediate</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Skull Crushers</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Triceps</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="3" data-default-reps="8-12">Start</button></div>
+  </div>
+</article>
+
+<article class="card" data-category="Arms" data-level="Intermediate" data-name="Preacher Curl" data-muscles="Biceps" data-steps='["Set upper arms on pad.","Curl to shoulder without lifting elbows.","Lower slowly to full extension."]' data-equipment="Preacher Bench + EZ Bar/Dumbbell">
+  <div class="thumb">
+    <img src="pc.jpeg" alt="Preacher Curl" loading="lazy">
+    <span class="badge">Arms</span><span class="lvl">Intermediate</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Preacher Curl</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Biceps</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="3" data-default-reps="10-12">Start</button></div>
+  </div>
+</article>
+
+<article class="card" data-category="Arms" data-level="Intermediate" data-name="Close-Grip Bench Press" data-muscles="Triceps, Chest" data-steps='["Grip bar just inside shoulder width.","Lower to lower chest keeping elbows close.","Press up; avoid flaring elbows."]' data-equipment="Barbell + Bench">
+  <div class="thumb">
+    <img src="cgb.jpeg" alt="Close-Grip Bench Press" loading="lazy">
+    <span class="badge">Arms</span><span class="lvl">Intermediate</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Close-Grip Bench Press</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Triceps, Chest</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="4" data-default-reps="6-10">Start</button></div>
+  </div>
+</article>
+
+<!-- ================= CORE (adds 3 more) ================= -->
+<article class="card" data-category="Core" data-level="Beginner" data-name="Bicycle Crunch" data-muscles="Obliques, Rectus Abdominis" data-steps='["Hands behind head; elbows wide.","Alternate knee-to-elbow with twist.","Extend opposite leg fully without pulling neck."]' data-equipment="Mat">
+  <div class="thumb">
+    <img src="bicycle.jpeg" alt="Bicycle Crunch" loading="lazy">
+    <span class="badge">Core</span><span class="lvl">Beginner</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Bicycle Crunch</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Obliques, Rectus Abdominis</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="3" data-default-reps="20 reps">Start</button></div>
+  </div>
+</article>
+
+<article class="card" data-category="Core" data-level="Advanced" data-name="Ab Wheel Rollout" data-muscles="Core, Lats, Hip Flexors" data-steps='["Kneel with ab wheel; brace core.","Roll forward keeping hips and ribs stacked.","Pull back using core; avoid low-back arch."]' data-equipment="Ab Wheel">
+  <div class="thumb">
+    <img src="abwheel.jpg" alt="Ab Wheel Rollout" loading="lazy">
+    <span class="badge">Core</span><span class="lvl">Advanced</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Ab Wheel Rollout</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Core, Lats, Hip Flexors</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="3" data-default-reps="6-10">Start</button></div>
+  </div>
+</article>
+
+<article class="card" data-category="Core" data-level="Beginner" data-name="Side Plank" data-muscles="Obliques, Glute Med, Core" data-steps='["Stack elbow under shoulder; legs straight.","Lift hips to create straight line.","Hold position; switch sides."]' data-equipment="Mat">
+  <div class="thumb">
+    <img src="sideplank.jpg" alt="Side Plank" loading="lazy">
+    <span class="badge">Core</span><span class="lvl">Beginner</span>
+  </div>
+  <div class="body">
+    <div class="title"><h3>Side Plank</h3><button class="btn ghost fav">☆</button></div>
+    <div class="muscles">Obliques, Glute Med, Core</div>
+    <div class="actions"><button class="btn ghost details">Details</button><button class="btn primary start" data-default-sets="3" data-default-reps="30-45s/side">Start</button></div>
+  </div>
+</article>
+
+
+    </section>
+  </main>
+
+  <!-- ======= MODAL ======= -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title"><span class="dot"></span><span id="mTitle">Exercise</span></div>
+        <button class="xbtn" id="mClose">Close ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-media" id="mMedia">
+          <img id="mImg" alt="Preview" />
+        </div>
+        <div class="modal-content">
+          <div class="meta">
+            <span class="pill" id="mCategory">Category</span>
+            <span class="pill" id="mLevel">Level</span>
+            <span class="pill" id="mEquip">Equipment</span>
+          </div>
+          <div class="steps">
+            <h4>Steps</h4>
+            <ol id="mSteps"></ol>
+          </div>
+          <div class="progress">
+            <div class="counter">
+              <button id="dec">−</button>
+              <span id="count">0</span>
+              <button id="inc">＋</button>
+            </div>
+            <button class="done" id="doneBtn">Mark Set Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© <span id="year"></span> GymPal • Train smart. Recover better.</footer>
+
+  <script>
+    // ======= NAV: burger toggle =======
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', ()=>{
+      navLinks.classList.toggle('show');
+      burger.classList.toggle('open');
+      const bar = burger.querySelector('span');
+      if(burger.classList.contains('open')){
+        bar.style.transform = 'rotate(45deg)';
+        bar.style.top = '0';
+        bar.style.position = 'relative';
+        bar.before.style = '';
+      }else{
+        bar.style.transform = '';
+      }
+    });
+
+    // Close mobile menu on link click
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('show')));
+
+    // ======= Search & Filter =======
+    const chips = document.getElementById('chips');
+    const search = document.getElementById('search');
+    const clearSearch = document.getElementById('clearSearch');
+    const grid = document.getElementById('exerciseGrid');
+    const cards = Array.from(grid.querySelectorAll('.card'));
+
+    let activeFilter = 'all';
+
+    function applyFilters(){
+      const q = search.value.trim().toLowerCase();
+      cards.forEach(card=>{
+        const name = card.dataset.name.toLowerCase();
+        const muscles = (card.dataset.muscles||'').toLowerCase();
+        const cat = card.dataset.category;
+        const matchesQuery = !q || name.includes(q) || muscles.includes(q);
+        const matchesCat = activeFilter==='all' || cat===activeFilter;
+        card.style.display = (matchesQuery && matchesCat) ? 'block' : 'none';
+      });
+    }
+
+    chips.addEventListener('click', (e)=>{
+      const chip = e.target.closest('.chip');
+      if(!chip) return;
+      chips.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      activeFilter = chip.dataset.filter;
+      applyFilters();
+    });
+
+    search.addEventListener('input', applyFilters);
+    clearSearch.addEventListener('click', ()=>{ search.value=''; applyFilters(); });
+
+    // ======= Modal logic =======
+    const modal = document.getElementById('modal');
+    const mTitle = document.getElementById('mTitle');
+    const mCategory = document.getElementById('mCategory');
+    const mLevel = document.getElementById('mLevel');
+    const mEquip = document.getElementById('mEquip');
+    const mSteps = document.getElementById('mSteps');
+    const mImg = document.getElementById('mImg');
+    const mClose = document.getElementById('mClose');
+    const doneBtn = document.getElementById('doneBtn');
+    const inc = document.getElementById('inc');
+    const dec = document.getElementById('dec');
+    const count = document.getElementById('count');
+
+    let currentSets = 0;
+
+    function openModal(card){
+      mTitle.textContent = card.dataset.name;
+      mCategory.textContent = card.dataset.category;
+      mLevel.textContent = card.dataset.level;
+      mEquip.textContent = card.dataset.equipment || '—';
+      // preview image
+      const img = card.querySelector('img');
+      mImg.src = img.src; mImg.alt = card.dataset.name;
+      // steps
+      mSteps.innerHTML='';
+      try{
+        const steps = JSON.parse(card.dataset.steps || '[]');
+        steps.forEach(s=>{
+          const li = document.createElement('li');
+          li.textContent = s; mSteps.appendChild(li);
+        })
+      }catch(err){ console.warn('Invalid steps JSON'); }
+      // reset counter
+      currentSets = 0; count.textContent = currentSets;
+      modal.classList.add('show');
+    }
+
+    grid.addEventListener('click', (e)=>{
+      const detailsBtn = e.target.closest('.details');
+      if(detailsBtn){
+        const card = detailsBtn.closest('.card');
+        openModal(card);
+      }
+      const startBtn = e.target.closest('.start');
+      if(startBtn){
+        const card = startBtn.closest('.card');
+        openModal(card);
+      }
+      const favBtn = e.target.closest('.fav');
+      if(favBtn){
+        favBtn.textContent = favBtn.textContent === '☆' ? '★' : '☆';
+      }
+    });
+
+    mClose.addEventListener('click', ()=> modal.classList.remove('show'));
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) modal.classList.remove('show') });
+
+    inc.addEventListener('click', ()=>{ currentSets++; count.textContent=currentSets; });
+    dec.addEventListener('click', ()=>{ currentSets=Math.max(0, currentSets-1); count.textContent=currentSets; });
+    doneBtn.addEventListener('click', ()=>{
+      doneBtn.textContent = 'Great job! ✓';
+      setTimeout(()=> doneBtn.textContent = 'Mark Set Done', 1200);
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Initial filter pass
+    applyFilters();
+  </script>
+</body>
+</html>
